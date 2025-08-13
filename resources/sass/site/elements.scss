@@ -1,0 +1,866 @@
+@mixin link($color, $colorHover){
+    color: $color;
+    &,svg{
+        transition: 200ms ease-in-out;
+    }
+    &:hover{
+        cursor: pointer;
+        color: $colorHover !important;
+    }
+}
+
+@mixin btn($bg, $color, $bgHover, $colorHover){
+    background-color: $bg !important;
+    border: 0;
+    color: $color !important;
+    border-radius: 0.25rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 1.25rem 1.313rem ;
+    &:hover, &:active{
+        background-color: $bgHover !important;
+        color: $colorHover !important;
+        svg{
+            fill: $colorHover !important;
+        }
+    }
+    &.btn-small{
+        font-weight: 300;
+        padding:0.938rem 1.5rem;
+        font-size: 0.875rem;
+    }
+}
+
+/***************************
+****************************
+Textos
+***************************/
+
+.text-neon-green{
+    color: $neon-green;
+}
+
+.text-dark-green{
+    color: $dark-green;
+}
+
+.text-green{
+    color: $green;
+}
+
+.text-medium-gray{
+    color: $medium-gray;
+}
+
+.highlight-dark-green{
+    background: $dark-green;
+    border-radius: 0.4rem;
+    padding: 0.2rem 1rem;
+    line-height: 160%;
+}
+
+.highlight-white{
+    background: $white;
+    color: $dark-green;
+    border-radius: 0.4rem;
+    padding: 0.2rem 1rem;
+    line-height: 160%;
+}
+
+.fs-09{
+    font-size: .9rem;
+}
+
+.fw-800{
+    font-weight: 800;
+}
+
+.rounded-md{
+    border-radius: 19px
+}
+
+/***************************
+****************************
+Botões e links
+***************************/
+
+a{
+    text-decoration: none;
+}
+
+.btn-white-to-dark-green{
+    @include btn($white, $dark-green, $dark-green, $white);
+}
+
+.btn-dark-green-to-neon-green{
+    @include btn($dark-green, $neon-green, $neon-green, $dark-green);
+}
+
+.btn-neon-green-to-dark-green{
+    @include btn($neon-green, $dark-green, $dark-green, $neon-green);
+}
+
+.btn-disabled-gray{
+    @include btn($white, #ebebeb, $white, #ebebeb);
+    border: 2px solid #ebebeb;
+}
+
+.btn-small-gray{
+    background-color: #F1F1F1;
+    color: $medium-gray;
+    padding: 0.2rem 1.4rem;
+    font-size: 0.9rem;
+    border-radius: 0.6rem;
+    &:hover{
+        background-color: darken(#F1F1F1,8%);
+    }
+}
+
+.link-medium-gray{
+    @include link($medium-gray, lighten($medium-gray, 10%))
+}
+
+.link-green{
+    @include link($green, darken($green, 15%))
+}
+
+/***************************
+****************************
+Backgrounds
+***************************/
+
+.bg-light-gray{
+    background-color: $light-gray !important;
+}
+
+/***************************
+****************************
+Accordions
+***************************/
+
+.accordion-help-es{
+    .accordion-item{
+        border-radius: 0.6rem !important;
+        overflow: hidden;
+        background-color: $light-gray;
+        border: 0;
+        .accordion-button{
+            background-color: $light-gray;
+            color: $dark-green;
+            padding: 1.6rem 1.8rem;
+            border: 0;
+            box-shadow: none;
+            &:active,&:focus{
+                box-shadow: none;
+            }
+            &::after{
+                background-color: $white;
+                width: 2rem;
+                height: 2rem;
+                border-radius: 50%;
+                background-position: center;
+            }
+            &.bg-white{
+                &::after{
+                    background-color: $light-gray;
+                }
+            }
+        }
+        .accordion-collapse{
+            // padding: 0rem 1.8rem 1.6rem 1.8rem;
+            border: 0;
+        }
+    }
+}
+
+/***************************
+****************************
+Swiper
+***************************/
+
+.swiper-btn-prev,.swiper-btn-next{
+    transition: 200ms ease-in-out;
+    z-index: 100;
+    &:hover{
+        opacity: 0.65;
+        cursor: pointer;
+    }
+    &.swiper-button-disabled{
+        opacity: 0.25;
+        &:hover{
+            cursor: default;
+        }
+    }
+}
+
+.swiper-btn-prev{
+    transform: scaleX(-1);
+}
+
+.pagination-green-bullets{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    .swiper-pagination-bullet{
+        position: relative;
+        width: 12px;
+        height: 12px;
+        opacity: 1;
+        background-color: transparent;
+        border: 1px solid $dark-green;
+        border-radius: 50%;
+        margin:0.5rem !important;
+        transition: 200ms ease-in-out;
+        &.swiper-pagination-bullet-active{
+            background-color: $dark-green;
+
+        }
+    }
+}
+
+/***************************
+****************************
+Cards
+***************************/
+
+.card-green{
+    text-align: center;
+    .card-wrap{
+        border-radius: 19px;
+        overflow: hidden;
+        // box-shadow: 6px 5px 15px #00000026;
+        &,.card-header,.card-body{
+            transition: 200ms ease-in-out;
+        }
+        .card-header{
+            background-color: $green;
+            color: $neon-green;
+            font-weight: 600;
+            padding: 1rem 2rem;
+        }
+        .card-body{
+            background-color: $light-gray;
+            padding: 1rem 1.4rem;
+        }
+    }
+    &.dark-green{
+        .card-header{
+            background-color: $dark-green;
+        }
+        .card-body{
+            background-color: $white;
+        }
+        &:hover{
+            @media (min-width:768px) {
+                .card-wrap{
+                    .card-header{
+                        background-color: lighten($dark-green,10%);
+                    }
+                }
+            }
+        }
+    }
+    &:hover{
+        @media (min-width:768px) {
+            .card-wrap{
+                transform: translateY(-1rem);
+                .card-header{
+                    background-color: darken($green,10%);
+                }
+            }
+        }
+    }
+}
+
+.card-number{
+    position: relative;
+    margin-top: 2.1rem;
+    .card-wrap{
+        background-color: $light-gray;
+        border-radius: 7px;
+        padding: 1.1rem 2rem;
+        position: relative;
+        transition: 200ms ease-in-out;
+        z-index: 1;
+        .circle{
+            background-color: $dark-green;
+            border: 2px solid $green;
+            color: $white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            font-size: 1.2rem;
+            transition: 200ms ease-in-out;
+        }
+        .text-title{
+            transform: translateY(1.5rem);
+            transition: 200ms ease-in-out;
+        }
+        .text-hidden{
+            transition: opacity 200ms ease-in-out, transform 300ms ease;
+            opacity: 0;
+            // margin-top: 0;
+            transform: translateY(0);
+        }
+    }
+    &::before,&::after{
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        background-color: $green;
+    }
+    &::before{
+        transform: translateX(-50%) translateY(40%);
+        width: 0.8rem;
+        height: 0.8rem;
+        border-radius: 50%;
+        opacity: 0;
+        // animation: opacityDot 800ms ease-in-out 300ms forwards;
+        z-index: 2;
+    }
+    &::after{
+        // transform: translateX(-50%) translateY(40%);
+        transform: translateX(-50%) translateY(0%);
+        // animation: translateY 800ms ease-in-out 600ms forwards;
+        width: 1px;
+        height: 100%;
+        z-index: 0;
+    }
+    @keyframes translateY {
+        0% {
+            transform: translateX(-50%) translateY(0%);
+        }
+        100% {
+            transform: translateX(-50%) translateY(40%);
+        }
+    }
+    @keyframes opacityDot {
+        from{
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    &.on-view{
+        &::before{
+            animation: opacityDot 800ms ease-in-out 300ms forwards;
+        }
+        &::after{
+            animation: translateY 800ms ease-in-out 600ms forwards;
+        }
+    }
+    &:hover{
+        .card-wrap{
+            background-color: $green;
+            color: $white !important;
+            .circle{
+                background-color: $light-gray;
+                border-color: $dark-green;
+                color: $dark-green;
+            }
+            .text-title, .text-dark-green{
+                color: $white !important;
+                transform: translateY(0);
+            }
+            .text-hidden{
+                opacity: 1;
+                // margin-top: .2rem;
+                transform: translateY(.2rem);
+            }
+            // .text-title{
+            // }
+        }
+    }
+    @media (max-width:768px) {
+        margin-top: 4rem;
+        .card-wrap{
+            .circle{
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+                margin-top: -2.3rem;
+            }
+            .text-title{
+                transform: translateY(0)!important;
+            }
+            .text-hidden{
+                opacity: 1!important;
+                margin-top: .2rem!important;
+            }
+        }
+    }
+}
+
+.card-green-2{
+    position: relative;
+    margin-top: 2.1rem;
+    background-color: $green;
+    color: $white;
+    border-radius: 7px;
+    padding: 1.1rem 2rem;
+    z-index: 1;
+}
+
+.card-help-plan{
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    .card-help-header{
+        border-radius: 1rem 1rem 0 0;
+        background-color: $green;
+        padding: 1rem 1.5rem;
+    }
+    .card-help-body{
+        background-color: $light-gray;
+        padding: 1.5rem 2rem;
+        border-radius: 0 0 1rem 1rem;
+        font-size: .9rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        hr{
+            border-top: 2px solid $green;
+            // opacity: .7;
+        }
+    }
+    @media (max-width:992px) {
+        .btn{
+            width: 100%;
+        }
+    }
+}
+
+.card-training-plan{
+    text-align: center;
+    .card-training-header{
+        border-radius: 1rem 1rem 0 0;
+        background-color: $dark-green;
+        padding: 1rem 1.5rem;
+    }
+    .card-training-body{
+        background-color: $light-gray;
+        padding: 1.7rem 2rem;
+        border-radius: 0 0 1rem 1rem;
+        font-size: .9rem;
+        .cell{
+            border-top: 1px solid $green;
+            padding: 1rem;
+            .collp-arrow{
+                svg{
+                    transform: rotate(-90deg);
+                    margin-left: 0.3rem;
+                }
+                &.collapsed{
+                    svg{
+                        transform: rotate(90deg);
+
+                    }
+                }
+            }
+            &:last-child{
+                border-bottom: 1px solid $green;
+            }
+        }
+        .text-line{
+            position: relative;
+            &::before{
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 0;
+                width: 100%;
+                height: 1px;
+                background-color: darken($dark-green, 10%);
+            }
+        }
+    }
+    @media (max-width:992px) {
+        .btn{
+            width: 100%;
+        }
+    }
+}
+
+.card-circle{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    .icon{
+        background-color: $white;
+        border-radius: 50%;
+        width: 260px;
+        height: 260px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        @media (max-width:768px) {
+            width: 200px;
+            height: 200px;
+            svg{
+                height: auto;
+                width: 60%;
+            }
+        }
+    }
+    &, .icon, .text-dark-green, svg{
+        transition: 200ms ease-in-out;
+    }
+    &:hover{
+        .icon{
+            background-color: $green;
+            svg{
+                fill: $white;
+            }
+        }
+        .text-dark-green{
+            color: $green;
+        }
+        @media (min-width:768px) {
+            transform: translateY(-1rem);
+        }
+    }
+}
+/***************************
+****************************
+Formulários
+***************************/
+
+.form-default{
+    select,textarea,.input-group, .form-control,.bootstrap-select{
+        box-shadow: 0px 0px 6px #00000029;
+        min-height: 4rem;
+        border-radius: 7px;
+        color: $medium-gray;
+    }
+    .form-check-input,.form-control,.form-select{
+        &:focus{
+            box-shadow: none;
+            border-color: #dee2e6;
+        }
+    }
+    .form-select,.form-control{
+        padding: 1rem 1.2rem;
+    }
+    .form-control{
+        &::placeholder{
+            color: #C9C9C9;
+        }
+    }
+    .form-select{
+        background-image: $arrow-down-green;
+    }
+    .bootstrap-select{
+        width: 100% !important;
+        .dropdown-toggle{
+            box-shadow: 0px 0px 6px #00000029;
+            min-height: 4rem;
+            border-radius: 7px;
+            color: $medium-gray;
+            background-color: $white;
+        }
+        .dropdown-item{
+            padding: 0.25rem 3rem 0.25rem 1rem;
+            &.active, &:active{
+                background-color: $green;
+            }
+        }
+        .bs-ok-default{
+            &::after{
+                border-width: 0 0.23em .23em 0;
+            }
+        }
+        &.show-tick .dropdown-menu .selected span.check-mark{
+            right: 20px;
+        }
+    }
+    .form-check-input{
+        &:checked[type=radio]{
+            background-color: $white;
+            background-image: $dot-green;
+            border-color: $green;
+        }
+    }
+    .input-group{
+        .input-group-text{
+            background-color: $white;
+            color: $green;
+            padding: 1rem;
+        }
+        .form-control{
+            border-left: 0;
+            padding-left: 0;
+            box-shadow: none;
+        }
+        &:has(.form-control:focus){
+            box-shadow: none;
+            .input-group-text{
+                color: $medium-gray;
+            }
+        }
+    }
+    .form-token{
+        text-align: center;
+        font-size: 1.4rem;
+    }
+    .error-field{
+        .error{
+            color: $red;
+            margin-top: 0.4rem;
+            font-size: 0.95rem;
+        }
+        .input-group{
+            .input-group-text{
+                color: $red;
+                border-color: $red;
+            }
+        }
+        .form-select, .form-control,.bootstrap-select > .dropdown-toggle{
+            border-color: $red;
+        }
+    }
+}
+
+.form-dates{
+    border-bottom: 0;
+    .nav-item{
+        margin: 1rem;
+    }
+    .btn-radio-date,.btn-radio-time{
+        min-height: 127px;
+        min-width: 127px;
+        background-color: $white;
+        color: $dark-green;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 16px;
+        p{
+            font-weight: 600;
+            &:nth-child(2){
+                font-size: 1.5rem;
+                line-height: 100%;
+                font-weight: 700;
+            }
+            &:nth-child(3){
+                text-transform: uppercase;
+            }
+        }
+        &:hover{
+            background-color: darken($light-gray,5%);
+            color: $dark-green;
+        }
+    }
+    .btn-radio-time{
+        min-height: 127px;
+        p{
+            font-weight: 600;
+            &:nth-child(1){
+                font-size: 1.5rem;
+                font-weight: 700;
+            }
+            &:nth-child(2){
+                font-size: 1rem;
+                margin-top: 0.1rem;
+                color: $medium-gray;
+            }
+        }
+    }
+    .btn-check:checked+.btn, .btn-radio-date.active{
+        background-color: $green;
+        border-color: $green;
+        p{
+            color: $white !important;
+        }
+    }
+    .error{
+        color: $red;
+        margin-top: 0.8rem;
+        font-size: 0.95rem;
+    }
+    .error-field{
+        .btn-radio-time,.btn-radio-date{
+            border-color: $red;
+            color: $red!important;
+        }
+    }
+    @media (max-width:568px) {
+        .nav-item{
+            margin: 0.4rem;
+            .btn-radio-date{
+                min-height: 100px;
+                min-width: 100px;
+            }
+        }
+    }
+}
+
+/***************************
+****************************
+SweetAlert
+***************************/
+
+.swal2-container{
+    .swal2-success-ring{
+        border: 0.25em solid rgb(0 132 82 / 34%) !important;
+    }
+    [class^=swal2-success-line]{
+        background-color: $green !important;
+    }
+    .swal2-actions{
+        width: 100%;
+        .swal2-confirm{
+            // width: 100%;
+            background-color: darken($green, 10%);
+            transition: 200ms ease-in-out;
+            &:hover{
+                background-color: lighten($green, 3%);
+            }
+        }
+        .swal2-deny{
+            background-color: #999999;
+            &:hover{
+                background-color: darken(#999999, 10%);
+            }
+        }
+        .swal2-styled{
+            width: 40%;
+            @media (max-width:768px) {
+                width: 100%;
+            }
+        }
+    }
+}
+
+/***************************
+****************************
+Textos longos
+***************************/
+
+.long-texts{
+    font-size: 1.2rem;
+    h1, h2, h3, h4, h5, h6{
+        margin:2rem 0rem;
+    }
+    h2{
+        font-size: 1.8rem;
+    }
+    h3{
+        font-size: 1.7rem;
+    }
+    p{
+        line-height: 1.8rem;
+        margin-bottom: 1rem;
+        font-weight: 400;
+        font-size: 1.2rem;
+    }
+    b, strong{
+        font-weight: 700;
+    }
+    blockquote{
+        font-size: 1.7rem;
+        font-weight: 200;
+        border-left: 4px solid $green;
+        padding-left: 2.5rem;
+        margin: 2rem 0 2.5rem 0;
+    }
+    figure{
+        text-align: center;
+        margin: 2.5rem auto;
+        img{
+            max-width: 100%;
+            margin-bottom: 0;
+            border-radius: 1.8rem;
+        }
+        figcaption{
+            margin-top: 1rem;
+            font-size: 1rem;
+            font-style: italic;
+            font-weight: 300;
+        }
+    }
+    img {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        margin-bottom: 24px;
+        object-fit: cover;
+    }
+    dl, ol, ul{
+        margin-bottom: 2rem;
+        li{
+            margin-bottom: 0.7rem;
+            font-size: 1.2rem;
+        }
+    }
+    a{
+        @include link($green, darken($green, 15%));
+        text-decoration: underline;
+    }
+    @media (max-width:768px){
+        font-size: 1.05rem;
+        h1, h2, h3, h4, h5, h6, p, dl, ol, ul{
+            margin-bottom: 1.5rem;
+        }
+        blockquote{
+            font-size: 1.3rem;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem ;
+        }
+        figure{
+            figcaption{
+                font-size: 1rem;
+            }
+        }
+    }
+}
+
+/***************************
+****************************
+Modal
+***************************/
+
+.modal-default{
+    .modal-content{
+        position: relative;
+        overflow: hidden;
+        border-radius: 2rem;
+        .modal-body{
+            padding: 0rem 0.9rem;
+            @media (max-width:550px) {
+                padding: 0;
+            }
+        }
+        .btn-close-modal{
+            position: absolute;
+            top: 0;
+            right: 0;
+            border-radius: 0 0 0 0.9rem;
+            display: flex;
+            align-items: center;
+            background-color: $dark-green;
+            color: $white;
+            padding: 0.7rem 1.2rem;
+            z-index: 10;
+            &::before{
+                content: none;
+            }
+            &:hover{
+                background-color: lighten($dark-green, 10%) !important;
+            }
+            @media (max-width:992px) {
+                transform: translateX(4px);
+            }
+        }
+    }
+}

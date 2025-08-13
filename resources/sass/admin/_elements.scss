@@ -1,0 +1,65 @@
+/***********************
+******** Editor *********
+***********************/
+.ck.ck-content.ck-editor__editable{
+    min-height: 28rem;
+}
+
+.editor-min{
+    .ck.ck-content.ck-editor__editable{
+        min-height: 0;
+    }
+}
+
+.ck.ck-tooltip .ck-tooltip__text {
+    color: #cccccc !important;
+}
+
+/*************************
+******** Select2 *********
+*************************/
+
+.select2-container--default .select2-results__option--highlighted[aria-selected], .select2-container--default .select2-results__option--highlighted[aria-selected]:hover{
+    background-color: #dbdbdb;
+}
+
+.select2-container .select2-search--inline .select2-search__field{
+    height: 22px;
+}
+
+.select2-container--default .select2-dropdown .select2-search__field:focus, .select2-container--default .select2-search--inline .select2-search__field:focus{
+    border: 0;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+    padding-left: 29px !important;
+}
+
+/*****************************
+******** Formulários *********
+*****************************/
+
+.newPhoto{
+    height: auto;
+    width: 100%;
+    min-height: 170px;
+    &.plus-before{
+        transition: 200ms ease-in-out;
+    }
+    &:hover{
+        &.plus-before{
+            opacity: .7;
+        }
+    }
+}
+
+.form-file{
+    height: calc(2.75rem + 2px);
+}
+
+.circle-status{
+    width: 10px;
+    height: 10px;
+    display: block;
+    background-color: gray;
+}

@@ -1,0 +1,29 @@
+# Laravel
+/vendor/
+/node_modules/
+.env
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+/public/storage
+/storage/*.key
+storage/app/public
+storage/framework/cache/data
+storage/logs
+bootstrap/cache/
+
+# IDEs e ferramentas
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+._*
+.MACOSX/
+
+# Outros
+npm-debug.log
+yarn-error.log

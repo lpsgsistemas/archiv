@@ -1,0 +1,567 @@
+body{
+    font-family: "Montserrat", sans-serif;
+    color: $medium-gray;
+    padding-top: 6.3rem;
+    font-weight: 400;
+    @media (max-width:768px) {
+        padding-top: 5rem;
+    }
+}
+
+/*******************************
+********************************
+Header
+*******************************/
+
+header{
+    box-shadow: 0px 5px 6px #00000029;
+}
+
+/*******************************
+********************************
+Cabeçalho (HelpEs)
+*******************************/
+
+.section-help-es-header{
+    position: relative;
+    overflow: hidden;
+    // background: transparent radial-gradient(closest-side at 59% 43%, #10FF91 0%, #035245 100%) 0% 0% no-repeat padding-box;
+    background: transparent radial-gradient(closest-side at 64% 45%, #10FF91 0%, #035245 140%) 0% 0% no-repeat padding-box;
+    .container{
+        .row-content{
+            min-height: 745px;
+        }
+    }
+    .col-img{
+        position: relative;
+        display: flex;
+        justify-content: center;
+        img{
+            object-position: center bottom;
+        }
+        .floating-icons{
+            .icon{
+                position: absolute;
+                z-index: 15;
+                &:nth-child(1){
+                    top: 20%;
+                    left: 56%;
+                    opacity: 0;
+                    animation: opacity 800ms ease-in-out 100ms forwards,float 5s ease-in-out infinite;
+                    // filter: drop-shadow(12px 14px 11px #0000008f);
+                    transform: translateY(0px) translateX(5px);
+                    filter: drop-shadow(10px 10px 6px #00000080);
+                }
+                &:nth-child(2){
+                    top: 50%;
+                    left: 40%;
+                    opacity: 0;
+                    animation: opacity 800ms ease-in-out 250ms forwards,float2 5s ease-in-out infinite;
+                    transform: translateY(5px) translateX(5px);
+                    filter: drop-shadow(10px 10px 6px #00000080);
+                }
+                &:nth-child(3){
+                    top: 44%;
+                    left: 73%;
+                    opacity: 0;
+                    animation: opacity 800ms ease-in-out 500ms forwards,float3 5s ease-in-out 600ms infinite;
+                    transform: translateY(0px) translateX(0px);
+                    filter: drop-shadow(22px 24px 11px #00000054);
+                }
+            }
+            @keyframes float {
+                0% {
+                    transform: translateY(0px) translateX(5px);
+                    filter: drop-shadow(10px 10px 6px #00000080);
+                }
+                50% {
+                    transform: translateY(-15px) translateX(0px);
+                    filter: drop-shadow(20px 20px 11px #00000054);
+                }
+                100% {
+                    transform: translateY(0px) translateX(5px);
+                    filter: drop-shadow(10px 10px 6px #00000080);
+                }
+            }
+            @keyframes float2 {
+                0% {
+                    transform: translateY(5px) translateX(5px);
+                    filter: drop-shadow(10px 10px 6px #00000080);
+                }
+                50% {
+                    transform: translateY(15px) translateX(10px);
+                    filter: drop-shadow(20px 20px 11px #00000054);
+                }
+                100% {
+                    transform: translateY(5px) translateX(5px);
+                    filter: drop-shadow(10px 10px 6px #00000080);
+                }
+            }
+            @keyframes float3 {
+                0% {
+                    transform: translateY(0px) translateX(0px);
+                    filter: drop-shadow(0px 24px 11px #00000054);
+                }
+                50% {
+                    transform: translateY(10px) translateX(-15px);
+                    filter: drop-shadow(-5px 10px 6px #00000080);
+                }
+                100% {
+                    transform: translateY(0px) translateX(0px);
+                    filter: drop-shadow(0px 24px 11px #00000054);
+                }
+            }
+            @keyframes opacity {
+                from{
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+    @media (min-width:992px) {
+        .col-img{
+            img{
+                width: 798px;
+                height: 700px;
+            }
+        }
+    }
+    @media (max-width:992px) {
+        background: transparent radial-gradient(closest-side at 54% 68%, #10FF91 0%, #035245 170%) 0% 0% no-repeat padding-box;
+        .container{
+            .row-content{
+                min-height: 605px;
+            }
+        }
+        .col-img{
+            img{
+                width: 115%;
+            }
+        }
+        .btn-and-scroll{
+            position: absolute;
+            bottom: 2rem;
+            right: 50%;
+            transform: translateX(50%);
+            z-index: 20;
+        }
+    }
+    @media (max-width:500px) {
+        .btn-and-scroll{
+            bottom: 0;
+            lottie-player{
+                height: 70px !important;
+                width: 72px !important;
+            }
+        }
+        .col-img{
+            img{
+                transform: scale(1.2);
+            }
+            .floating-icons{
+                .icon{
+                    position: absolute;
+                    z-index: 15;
+                    &:nth-child(1){
+                        top: 10%;
+                        svg{
+                            transform: scale(0.7);
+                        }
+                    }
+                    &:nth-child(2){
+                        top: 33%;
+                        left: 38%;
+                        svg{
+                            transform: scale(0.8);
+                        }
+                    }
+                    &:nth-child(3){
+                        left: 78%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*******************************
+********************************
+Cabeçalho (Treinamentos)
+*******************************/
+
+.section-training-es-header{
+    position: relative;
+    overflow: hidden;
+    background: transparent linear-gradient(180deg, #00B973 0%, #035245 100%) 0% 0% no-repeat padding-box;
+    .container{
+        .row-content{
+            min-height: 745px;
+        }
+    }
+    .col-img{
+        position: relative;
+        display: flex;
+        justify-content: center;
+        img{
+            position: relative;
+            object-position: center bottom;
+            z-index: 10;
+        }
+        .floating-icons{
+            .icon{
+                position: absolute;
+                top: 25%;
+                left: 74%;
+                // opacity: 0;
+                // animation: opacity 800ms ease-in-out 100ms forwards,float4 5s ease-in-out infinite;
+                transform: translateY(0px) translateX(0px);
+                filter: drop-shadow(0px 24px 11px #00000054);
+                z-index: 11;
+            }
+        }
+    }
+    @media (min-width:992px) {
+        .col-img{
+            img{
+                width: 840px;
+                height: 710px;
+            }
+        }
+    }
+    @media (max-width:992px) {
+        .container{
+            .row-content{
+                min-height: 605px;
+            }
+        }
+        .btn-and-scroll{
+            position: absolute;
+            bottom: 2rem;
+            right: 50%;
+            transform: translateX(50%);
+            z-index: 20;
+        }
+        .col-img{
+            .floating-icons{
+                .icon{
+                    top: 15%;
+                    left: 71%;
+                    svg{
+                        transform: scale(0.8);
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width:768px) {
+        .btn-and-scroll{
+            bottom: 0;
+            lottie-player{
+                height: 70px !important;
+                width: 72px !important;
+            }
+        }
+        .col-img{
+            img{
+                width: 110%;
+                transform: translateX(-1rem);
+            }
+            .floating-icons{
+                .icon{
+                    position: absolute;
+                    z-index: 15;
+                    top: 9%;
+                    left: 63%;
+                    svg{
+                        transform: scale(0.7);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*******************************
+********************************
+Seção Vantagens (HelpEs)
+*******************************/
+
+.section-advantages{
+    .col-img{
+        img{
+            filter: drop-shadow(32px 34px 30px #1f1f1f73);
+            max-height: 800px;
+        }
+        svg{
+            max-height: 800px;
+        }
+    }
+    @media (min-width:1200px) {
+        position: relative;
+        .col-img{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            z-index: 0;
+        }
+    }
+    @media (min-width:1200px) and (max-width:1200px) {
+        .card-green{
+            .card-wrap{
+                box-shadow: 6px 5px 15px #00000026;
+            }
+        }
+    }
+}
+
+/*******************************
+********************************
+Seção gradiente (HelpEs) (Treinamentos)
+*******************************/
+
+.section-gradient{
+    background: transparent linear-gradient(180deg, #10FF91 0%, #035245 100%) 0% 0% no-repeat padding-box;
+    .title{
+        font-size:40px;
+        min-height: 160px;
+    }
+    @media (max-width:768px){
+        background: transparent linear-gradient(180deg, #10FF91 -40%, #035245 100%) 0% 0% no-repeat padding-box;
+        .title{
+            font-size: 27px;
+            min-height: 100px;
+            &.max{
+                min-height: 180px;
+            }
+        }
+    }
+}
+
+.section-gradient-2{
+    background: transparent linear-gradient(180deg, #10FF91 -30%, #035245 100%) 0% 0% no-repeat padding-box;
+    .title{
+        font-size:40px;
+        min-height: 160px;
+    }
+    img{
+        min-width: 470px;
+    }
+    @media (max-width:768px){
+        .title{
+            font-size: 27px;
+            min-height: 100px;
+        }
+        img{
+            min-width: 0;
+            height: 500px;
+            // object-fit: contain !important;
+        }
+    }
+}
+
+.section-differences{
+    // .bg-white{
+    //     width: 290px;
+    //     height: 290px;
+    // }
+    svg{
+        @media (min-width:768px){
+            // height: 373.79px;
+        }
+    }
+}
+
+/*******************************
+********************************
+Slides Planilha (HelpEs) (Treinamentos)
+*******************************/
+
+.section-sheet-help-es{
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    .sheet{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        svg{
+            height: 100%;
+            width: auto;
+            #grid_x5F_hover{
+                .cell-hover{
+                    opacity: 0;
+                    transition: 200ms ease-in-out;
+                    rect{
+                        &:first-child{
+                            stroke: lighten($dark-green,10%);
+                        }
+                        &:last-child{
+                            fill: lighten($dark-green,10%);
+                        }
+                    }
+                    &:hover{
+                        opacity: 1;
+                    }
+                }
+            }
+            #select_x5F_boxes{
+                path,rect{
+                    transition: 200ms ease-in-out;
+                    &:hover{
+                        fill: darken($white,5%);
+                    }
+                }
+            }
+            #grid_cells_00{
+                opacity: 0.7;
+            }
+        }
+        @media (max-width:768px) {
+            left: -50px;
+        }
+    }
+    .container{
+        position: relative;
+        z-index: 1;
+        .h2, h2 {
+            font-size: calc(1.725rem + .9vw);
+        }
+        @media (min-width:768px) {
+            pointer-events: none;
+            .btn,.card-wrap{
+                pointer-events: all;
+            }
+        }
+    }
+}
+
+/*******************************
+********************************
+Slides Depoimentos (HelpEs) (Treinamentos)
+*******************************/
+
+.swiper-testimonies{
+    .swiper-slide{
+        .slide-content{
+            padding: 2.7rem 2rem;
+            background-color: $white;
+            border-radius: 31px;
+            height: 100%;
+        }
+    }
+}
+
+/*******************************
+********************************
+Steps (Checkout)
+*******************************/
+
+.section-steps-form{
+    .steps-wrap{
+        .steps-form{
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            &::before{
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                height: 2px;
+                width: 95%;
+                background-color: $dark-green;
+                transform: translate(-50%,-50%);
+                z-index: -1;
+            }
+            .step{
+                width: 2.8rem;
+                height: 2.8rem;
+                background: $white;
+                color: $dark-green;
+                border: 2px solid $dark-green;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 600;
+                line-height: 20%;
+                &.active{
+                    background-color: $green;
+                    color: $white;
+                }
+            }
+        }
+        @media (min-width:992px) {
+            position: fixed;
+            top: 0rem;
+            left: 50%;
+            z-index: 1045;
+            transform: translateX(calc(-50% - 1.5rem));
+            .steps-form{
+                min-height: 105px;
+            }
+        }
+    }
+}
+
+/*******************************
+********************************
+Agendar (HelpEs)
+*******************************/
+
+.schedule-help-es{
+    position: relative;
+    overflow-x: clip;
+    .container{
+        position: relative;
+        z-index: 1;
+        h2{
+            position: relative;
+            z-index: 5;
+        }
+        img{
+            transform: translateX(-5rem);
+            z-index: 0;
+            @media (max-width:992px) {
+                width: 100%;
+                height: 100%;
+                transform: translateX(-0.5rem);
+            }
+        }
+    }
+    &::before{
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent linear-gradient(180deg, #10FF91 0%, #035245 100%) 0% 0% no-repeat padding-box;
+        z-index: 0;
+        @media (min-width:992px) {
+            height: 70%;
+        }
+        @media (min-width:992px) and (max-width:1400px){
+            height: 80%;
+        }
+    }
+    @media (max-width:992px) {
+        .btn-and-scroll{
+            position: absolute;
+            bottom: 2rem;
+            right: 50%;
+            transform: translateX(50%);
+            z-index: 20;
+        }
+    }
+}
